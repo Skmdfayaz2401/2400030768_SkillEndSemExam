@@ -1,0 +1,83 @@
+import { useState } from "react";
+
+export default function EventsPage() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState(null);
+
+  const events = [
+    { id: 1, title: "Tech Conference", details: "AI & Cloud sessions" },
+    { id: 2, title: "Music Festival", details: "Live band performances" },
+    { id: 3, title: "Art Expo", details: "Modern art exhibition" }
+  ];
+
+  const openModal = (event) => {
+    setSelectedEvent(event);
+    setIsOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsOpen(false);
+    setSelectedEvent(null);
+  };
+
+  return (
+    <div>
+      <h1>Upcoming Events</h1>
+
+      {events.map((event) => (
+        <div
+          key={event.id}
+          style={styles.card}
+          onClick={() => openModal(event)}
+        >
+          {event.title}
+        </div>
+      ))}
+
+      <EventModal isOpen={isOpen} onClose={closeModal} event={selectedEvent} />
+    </div>
+  );
+}
+
+function EventModal({ isOpen, onClose, event }) {
+  if (!isOpen || !event) return null;
+
+  return (
+    <div style={styles.backdrop}>
+      <div style={styles.modal}>
+        <h2>{event.title}</h2>
+        <p>{event.details}</p>
+
+        <button onClick={onClose}>Close</button>
+      </div>
+    </div>
+  );
+}
+
+const styles = {
+  card: {
+    background: "#eee",
+    padding: "15px",
+    margin: "10px 0",
+    borderRadius: "6px",
+    cursor: "pointer"
+  },
+  backdrop: {
+    position: "fixed",
+    top: 0,
+    left: 0,
+    width: "100%",
+    height: "100%",
+    background: "rgba(0,0,0,0.5)",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center"
+  },
+  modal: {
+    background: "#fff",
+    padding: "20px",
+    borderRadius: "8px",
+    width: "300px",
+    textAlign: "center"
+  }
+};
